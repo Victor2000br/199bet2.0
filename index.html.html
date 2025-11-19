@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>199 APOST</title>
+  <style>
+    :root {
+      --bg: #06121a;
+      --card: #022737;
+      --accent: #00aaff;
+      --accent-2: #ffcc00;
+      --muted: #9fb6c8;
+      --success: #00ff88;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: #e6f7ff;
+    }
+
+    header {
+      background: linear-gradient(180deg, #022f4a 0%, #021a2a 100%);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      margin: 0;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #cfefff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    .user-area {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      width: 360px;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .card input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: transparent;
+      color: #e6f7ff;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #012;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .small {
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35));
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .hero h2 {
+      color: var(--accent);
+      font-size: 36px;
+      margin: 36px 0;
+    }
+
+    /* Seções */
+    .section {
+      display: none;
+      padding: 36px 0;
+    }
+
+    .active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      background: #000;
+      margin-top: 40px;
+      color: #77a3b8;
+    }
+
+    @media (max-width: 720px) {
+      .card {
+        width: 320px;
+      }
+    }
+
+    .grid {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .game-card {
+      background: #031824;
+      padding: 18px;
+      border-radius: 10px;
+      width: 220px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .game-card h4 {
+      color: var(--accent);
+      margin: 8px 0;
+    }
+
+    .game-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .game-card button {
+      background: var(--accent);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .game-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .game-card button:hover {
+      background: var(--accent-2);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>199 BET</h1>
+    <nav>
+      <a href="javascript:void(0);" onclick="showSection('inicio')">Início</a>
+      <a href="javascript:void(0);" onclick="showSection('jogos')">Jogos</a>
+      <a href="javascript:void(0);" onclick="showSection('pix')">PIX</a>
+      <a href="javascript:void(0);" onclick="showSection('saque')">Saque</a>
+      <a href="javascript:void(0);" onclick="showSection('contato')">Contato</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ÁREA LOGIN/REGISTRO -->
+    <div class="user-area">
+      <div class="card" id="login-area">
+        <h3>Login</h3>
+        <input id="loginEmail" type="email" placeholder="Email">
+        <input id="loginSenha" type="password" placeholder="Senha">
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" onclick="login()">Entrar</button>
+        </div>
+        <div class="small">Não tem conta? <button class="link-btn" onclick="abrirRegistro()">Criar conta</button></div>
+      </div>
+
+      <div class="card" id="register-area" style="display:none;">
+        <h3>Registrar</h3>
+        <input id="regNome" type="text" placeholder="Nome completo">
+        <input id="regEmail" type="email" placeholder="Email">
+        <input id="regSenha" type="password" placeholder="Senha">
+        <input id="regSenha2" type="password" placeholder="Confirmar senha">
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" onclick="registrar()">Registrar</button>
+        </div>
+        <div class="small">Já tem conta? <button class="link-btn" onclick="abrirLogin()">Voltar ao login</button></div>
+      </div>
+    </div>
+
+    <div id="inicio" class="section active">
+      <div class="hero">
+        <h2>Bem-vindo à 199 BET</h2>
+        <p style="color: var(--muted)">Jogue com responsabilidade.</p>
+      </div>
+    </div>
+
+    <!-- PIX DEPÓSITO -->
+    <div id="pix" class="section">
+      <h3 style="text-align:center;color:var(--accent)">Pagamento via PIX</h3>
+      <div style="text-align:center">
+        <button class="btn" onclick="document.getElementById('pix-box').style.display='block'">Abrir PIX</button>
+      </div>
+      <div id="pix-box">
+        <h4 style="color:var(--accent)">Pagamento PIX</h4>
+        <p class="small">Chave: <strong>pagamento@199apost.com</strong></p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=pagamento@199apost.com" alt="QR PIX">
+        <p class="small">Após depositar, volte aqui e confirme o depósito no seu painel.</p>
+      </div>
+    </div>
+
+    <!-- SAQUE PIX -->
+    <div id="saque" class="section">
+      <h3 style="text-align:center;color:var(--accent)">Saque via PIX</h3>
+      <div class="card" style="margin:0 auto;max-width:360px">
+        <h3>Sacar dinheiro</h3>
+        <input id="saqueValor" type="number" placeholder="Valor para sacar" min="1" step="0.01">
+        <input id="saqueChave" type="text" placeholder="Sua chave PIX (CPF / email / Celular / EVP)">
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn" onclick="solicitarSaque()">Solicitar saque</button>
+        </div>
+        <p class="small" style="margin-top:10px">
+          O valor será descontado do seu saldo imediatamente. Saques são processados manualmente.
+        </p>
+      </div>
+    </div>
+
+    <!-- CARTEIRA -->
+    <div class="wallet" id="wallet" style="display:none;">
+      <div>Bem-vindo, <strong id="userName">—</strong></div>
+      <div style="margin-top:8px">Saldo: <strong id="balance">R$ 10,00</strong></div>
+      <button class="btn" onclick="logout()">Sair</button>
+    </div>
+
+    <!-- JOGOS -->
+    <div id="jogos" class="section">
+      <h3 style="text-align:center;color:var(--accent)">Jogos Disponíveis</h3>
+      <div class="grid">
+        <div class="game-card" onclick="openLimbo()">
+          <h4>limbo</h4>
+          <p class="small">Escolha um valor e tente ganhar!</p>
+        </div>
+        <div class="game-card" onclick="openFortune()">
+          <h4>Fortune Tiger</h4>
+          <p class="small">Abrir versão externa</p>
+        </div>
+        <div class="game-card" onclick="openCrash()">
+          <h4>Crash</h4>
+          <p class="small">Jogo rápido — em breve</p>
+        </div>
+        <div class="game-card" onclick="openMines()">
+          <h4>Mines</h4>
+          <p class="small">Em breve</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="contato" class="section">
+      <div style="text-align:center;color:var(--muted)">
+        <p><strong>Contato:</strong> Ryuter Pereira — suporte@199apost.com</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2025 199 APOST — Jogue com responsabilidade
+  </footer>
+
+  <script>
+    const LS_KEY = '199apost_users_v1';
+
+    function loadUsers(){
+      try {
+        const users = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+        
+        // 🔹 ADIÇÃO: cria conta admin se não existir
+        if (!users['admin@gmail.com']) {
+          users['admin@gmail.com'] = {
+            nome: 'Admin',
+            email: 'admin@gmail.com',
+            senha: '1234',
+            saldo: 2000.00,
+            history: []
+          };
+          localStorage.setItem(LS_KEY, JSON.stringify(users));
+        }
+
+        return users;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveUsers(users){
+      localStorage.setItem(LS_KEY, JSON.stringify(users));
+    }
+
+    function showSection(section) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(s => s.classList.remove('active'));
+
+      const selectedSection = document.getElementById(section);
+      selectedSection.classList.add('active');
+    }
+
+    function registrar(){
+      const nome = document.getElementById('regNome').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const senha = document.getElementById('regSenha').value;
+      const senha2 = document.getElementById('regSenha2').value;
+
+      if (nome.length < 3) { alert('Digite seu nome completo.'); return; }
+      if (!email || !email.includes('@')) { alert('Email inválido.'); return; }
+      if (senha.length < 4) { alert('Senha curta. Mínimo 4 caracteres.'); return; }
+      if (senha !== senha2) { alert('As senhas não coincidem.'); return; }
+
+      const users = loadUsers();
+      if (users[email]) { alert('Este email já está cadastrado.'); return; }
+
+      users[email] = { nome: nome, email: email, senha: senha, saldo: 10.00, history: [] };
+      saveUsers(users);
+
+      alert('Cadastro concluído! Você recebeu R$ 10,00 de bônus.');
+
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('loginSenha').value = senha;
+      abrirLogin();
+    }
+
+    function login(){
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const senha = document.getElementById('loginSenha').value;
+      const users = loadUsers();
+      const u = users[email];
+
+      if (!u) { alert('Usuário não encontrado.'); return; }
+      if (u.senha !== senha) { alert('Senha incorreta.'); return; }
+
+      sessionStorage.setItem('199apost_current', u.email);
+      onUserLogged(u);
+    }
+
+    function onUserLogged(user){
+      document.getElementById('wallet').style.display = 'block';
+      document.getElementById('userName').innerText = user.nome;
+      document.getElementById('balance').innerText = `R$ ${user.saldo.toFixed(2)}`;
+
+      document.getElementById('login-area').style.display = 'none';
+      document.getElementById('register-area').style.display = 'none';
+    }
+
+    function abrirRegistro(){
+      document.getElementById('login-area').style.display = 'none';
+      document.getElementById('register-area').style.display = 'block';
+    }
+
+    function abrirLogin(){
+      document.getElementById('login-area').style.display = 'block';
+      document.getElementById('register-area').style.display = 'none';
+    }
+
+    function logout() {
+      sessionStorage.removeItem('199apost_current');
+      window.location.reload();
+    }
+
+    function solicitarSaque(){
+      const valor = parseFloat(document.getElementById('saqueValor').value);
+      const chave = document.getElementById('saqueChave').value.trim();
+
+      if (!valor || valor <= 0) { alert('Digite um valor válido para sacar.'); return; }
+      if (!chave || chave.length < 3) { alert('Digite sua chave PIX.'); return; }
+
+      const email = sessionStorage.getItem('199apost_current');
+      const users = loadUsers();
+      const user = users[email];
+
+      if (user.saldo < valor) { alert('Saldo insuficiente para saque.'); return; }
+
+      user.saldo -= valor;
+
+      const now = new Date().toISOString();
+      user.history.push({
+        type: 'saque',
+        valor: valor,
+        chave: chave,
+        date: now,
+        status: 'solicitado'
+      });
+
+      saveUsers(users);
+
+      document.getElementById('balance').innerText = `R$ ${user.saldo.toFixed(2)}`;
+      alert(`Saque solicitado! \nValor: R$ ${valor.toFixed(2)} \nChave PIX: ${chave}`);
+
+      document.getElementById('saqueValor').value = '';
+      document.getElementById('saqueChave').value = '';
+    }
+
+    // Jogo Limbo
+    function openLimbo() {
+      const bet = prompt("Informe o valor da aposta (R$):");
+      if (bet && !isNaN(bet) && bet > 0) {
+        const email = sessionStorage.getItem('199apost_current');
+        const users = loadUsers();
+        const user = users[email];
+
+        if (user.saldo < bet) {
+          alert("Saldo insuficiente para apostar!");
+          return;
+        }
+
+        user.saldo -= parseFloat(bet);
+        saveUsers(users);
+
+        const win = Math.random() < 0.30;
+        const multiplier = win ? (2 + Math.random() * 4) : 0;
+        const result = win ? bet * multiplier : 0;
+
+        if (win) {
+          user.saldo += result;
+          alert(`🎉 Você ganhou R$ ${result.toFixed(2)}!`);
+        } else {
+          alert("❌ Você perdeu!");
+        }
+
+        saveUsers(users);
+        document.getElementById('balance').innerText = `R$ ${user.saldo.toFixed(2)}`;
+      }
+    }
+
+    function openFortune(){ window.open('https://demofortunetiger.com/#demo'); }
+    function openCrash(){ alert('Crash em desenvolvimento'); }
+    function openMines(){ alert('Mines em desenvolvimento'); }
+
+    window.addEventListener('load', ()=>{
+      const current = sessionStorage.getItem('199apost_current');
+      if(current){
+        const users = loadUsers();
+        if(users[current]) onUserLogged(users[current]);
+      }
+    });
+  </script>
+</body>
+</html>
